@@ -162,6 +162,16 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;heigh
 .survey b{color:var(--ink)}
 @media(max-width:820px){.story .top{grid-template-columns:1fr;gap:40px}.survey{grid-template-columns:1fr;gap:12px;padding:32px 28px}}
 /* values */
+.vrows{max-width:900px;margin:40px auto 0;display:grid;gap:70px}
+.vrow{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.vrow:nth-child(even) .val{order:2}
+.vphone{text-align:center}
+.vphone .frame{position:relative;width:270px;margin:0 auto;background:#111;border-radius:42px;padding:10px;box-shadow:0 26px 50px rgba(0,0,0,.16)}
+.vphone video{display:block;width:100%;aspect-ratio:540/1084;object-fit:cover;border-radius:33px;background:#fff}
+.vphone .cap{position:absolute;left:50%;bottom:16%;transform:translateX(-50%);background:rgba(34,34,34,.88);color:#fff;font-weight:700;font-size:16px;padding:9px 16px;border-radius:12px;white-space:nowrap}
+.vphone small{display:block;margin-top:14px;font-size:14px;color:#9a9a9a}
+@media(max-width:820px){.vrow{grid-template-columns:1fr;gap:28px}.vrow:nth-child(even) .val{order:0}}
+
 .vgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:64px}
 .val .ring{width:220px;height:220px;margin:0 auto 26px;display:flex;align-items:center;justify-content:center;background:transparent}
 .val .ring img{width:200px}
@@ -323,10 +333,19 @@ footer a{color:#999}
 <section class="c" style="padding-top:40px">
   <div class="wrap">
     <h2>냠냠이 지키는<br><span class="b">세 가지</span></h2>
-    <div class="vgrid">
-      <div class="reveal val r"><div class="ring"><img class="ny-anim" src="/img/ny_list.png?v=cut" alt=""></div><b>딱 필요한 기능만</b><span>메뉴 고르고 넣으면 끝<br>복잡한 설정이 없어요</span></div>
-      <div class="reveal val g"><div class="ring"><img class="ny-anim" src="/img/ny_full.png?v=cut" alt=""></div><b>칼로리 강박 없이</b><span>숫자보다 무엇을 먹었는지<br>식단 그 자체에 집중해요</span></div>
-      <div class="reveal val b"><div class="ring"><img class="ny-anim" src="/img/ny_cheer.png?v=cut" alt=""></div><b>각자 상황에 맞게</b><span>이유식 다이어트 건강 식단까지<br>사람마다 따로 관리해요</span></div>
+    <div class="vrows">
+      <div class="vrow r">
+        <div class="reveal val"><div class="ring"><img class="ny-anim" src="/img/ny_list.png?v=cut" alt=""></div><b>딱 필요한 기능만</b><span>메뉴 고르고 넣으면 끝<br>복잡한 설정이 없어요</span></div>
+        <div class="reveal vphone"><div class="frame"><video src="/img/demo_pick.mp4" poster="/img/demo_pick_poster.jpg" autoplay muted loop playsinline preload="metadata"></video><span class="cap">메뉴 고르고 저장하면 끝</span></div><small>실제 앱 화면</small></div>
+      </div>
+      <div class="vrow g">
+        <div class="reveal val"><div class="ring"><img class="ny-anim" src="/img/ny_full.png?v=cut" alt=""></div><b>칼로리 강박 없이</b><span>숫자보다 무엇을 먹었는지<br>식단 그 자체에 집중해요</span></div>
+        <div class="reveal vphone"><div class="frame"><video src="/img/demo_view.mp4" poster="/img/demo_view_poster.jpg" autoplay muted loop playsinline preload="metadata"></video><span class="cap">칼로리 대신 색점으로 한눈에</span></div><small>실제 앱 화면</small></div>
+      </div>
+      <div class="vrow b">
+        <div class="reveal val"><div class="ring"><img class="ny-anim" src="/img/ny_cheer.png?v=cut" alt=""></div><b>각자 상황에 맞게</b><span>이유식 다이어트 건강 식단까지<br>사람마다 따로 관리해요</span></div>
+        <div class="reveal vphone"><div class="frame"><video src="/img/demo_meal.mp4" poster="/img/demo_meal_poster.jpg" autoplay muted loop playsinline preload="metadata"></video><span class="cap">간식 영양제까지 끼니별로</span></div><small>실제 앱 화면</small></div>
+      </div>
     </div>
   </div>
 </section>
