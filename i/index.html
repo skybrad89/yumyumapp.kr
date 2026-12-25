@@ -76,7 +76,7 @@ ol{text-align:left;font-size:15px;line-height:1.7;padding-left:22px;margin:22px 
     document.getElementById('lead').innerHTML = '코드를 넣으면 가족과 식단표를 함께 봐요';
     document.getElementById('step3').textContent = '가족과 같은 식단표를 함께 봐요';
   } else if (!/^N\d{5}$/.test(code)) {
-    document.getElementById('lead').innerHTML = '코드를 넣으면 추천 식단을 내 식단표에 넣고<br>30일 동안 냠이를 하루 50번 써요';
+    document.getElementById('lead').innerHTML = '코드를 넣으면 추천 식단을 내 식단표에 넣고<br>30일 동안 냠이를 하루 50번 쓸 수 있어요';
     document.getElementById('step3').textContent = '추천 식단을 내 식단표에 넣어요';
   }
   function copy() {
@@ -101,7 +101,7 @@ ol{text-align:left;font-size:15px;line-height:1.7;padding-left:22px;margin:22px 
       }
       if (p.name) {
         document.getElementById('title').textContent = p.name + '님이 냠냠에 초대했어요';
-        document.getElementById('lead').innerHTML = p.name + '님 ' + (p.days || 7) + '일 식단을 내 식단표에 넣고<br>30일 동안 냠이를 하루 50번 써요';
+        document.getElementById('lead').innerHTML = p.name + '님 ' + (p.days || 7) + '일 식단을 내 식단표에 넣고<br>30일 동안 냠이를 하루 50번 쓸 수 있어요';
         document.getElementById('step3').textContent = p.name + '님 식단을 내 식단표에 넣어요';
       }
     }).catch(function () {});
