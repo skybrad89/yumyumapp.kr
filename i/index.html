@@ -31,6 +31,7 @@ ol{text-align:left;font-size:15px;line-height:1.7;padding-left:22px;margin:22px 
 .ic{width:20px;height:20px}
 .foot{font-size:12px;color:var(--sub);margin-top:22px}
 .foot a{color:var(--sub)}
+.home{display:inline-block;margin-top:14px}
 </style>
 </head>
 <body>
@@ -50,7 +51,7 @@ ol{text-align:left;font-size:15px;line-height:1.7;padding-left:22px;margin:22px 
   </ol>
   <a class="btn" id="ios" href="https://apps.apple.com/kr/app/id1633187170?ct=invite_link"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>App Store에서 받기</a>
   <a class="btn line" id="and" href="https://play.google.com/store/apps/details?id=oaza.yumyum&amp;referrer=utm_source%3Dinvite_link"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="#00C3E8" d="M3.6 1.8 13.5 12 3.6 22.2c-.4-.2-.6-.6-.6-1.1V2.9c0-.5.2-.9.6-1.1z"/><path fill="#FFC700" d="m16.8 15.3-3.3-3.3 3.3-3.3 3.8 2.2c.9.5.9 1.8 0 2.3z"/><path fill="#00D26A" d="M3.6 1.8c.3-.2.8-.2 1.2 0l12 6.9-3.3 3.3z"/><path fill="#F5384E" d="m13.5 12 3.3 3.3-12 6.9c-.4.2-.9.2-1.2 0z"/></svg>Google Play에서 받기</a>
-  <p class="foot">이미 냠냠을 쓰고 있다면 마이페이지 › 친구 초대 › 받은 초대 코드 넣기<br><a href="/">냠냠 홈페이지</a></p>
+  <p class="foot">이미 냠냠을 쓰고 있다면 마이페이지 › 친구 초대 › 받은 초대 코드 넣기<br><a class="home" href="/">냠냠 홈페이지</a></p>
 </main>
 <script>
 (function () {
@@ -63,6 +64,7 @@ ol{text-align:left;font-size:15px;line-height:1.7;padding-left:22px;margin:22px 
   }
   var shown = /^N\d{5}$/.test(code) ? code.slice(0, 3) + ' ' + code.slice(3) : code;
   document.getElementById('code').textContent = shown;
+  if (!/^\d{6}$/.test(code) && !/^N\d{5}$/.test(code)) showPartner(code);
   if (!/^N\d{5}$/.test(code)) {
     var hero = document.getElementById('hero');
     hero.src = '/img/ny_hi.png';
@@ -86,6 +88,24 @@ ol{text-align:left;font-size:15px;line-height:1.7;padding-left:22px;margin:22px 
   };
   document.getElementById('ios').addEventListener('click', copy);
   document.getElementById('and').addEventListener('click', copy);
+  // 파트너별 이름·그림은 /i/partners.json 에 코드(대문자)로 넣는다. 없으면 기본 문구와 냠이 그림.
+  function showPartner(code) {
+    fetch('/i/partners.json', {cache: 'no-cache'}).then(function (r) { return r.json(); }).then(function (all) {
+      var p = all[code];
+      if (!p) return;
+      var hero = document.getElementById('hero');
+      if (p.image) {
+        hero.src = p.image;
+        hero.alt = p.name + '님과 냠이';
+        hero.style.cssText = '';
+      }
+      if (p.name) {
+        document.getElementById('title').textContent = p.name + '님이 냠냠에 초대했어요';
+        document.getElementById('lead').innerHTML = p.name + '님 ' + (p.days || 7) + '일 식단을 내 식단표에 넣고<br>30일 동안 냠이를 하루 50번 써요';
+        document.getElementById('step3').textContent = p.name + '님 식단을 내 식단표에 넣어요';
+      }
+    }).catch(function () {});
+  }
   var ua = navigator.userAgent || '';
   var ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
   if (/Android/i.test(ua)) document.getElementById('ios').style.display = 'none';
